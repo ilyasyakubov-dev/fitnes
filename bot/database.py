@@ -299,7 +299,7 @@ def get_active_trainers_by_specialization(sp_filter: str) -> List[sqlite3.Row]:
             ).fetchall()
 
 
-def get_trainer_schedule_days(trainer_id: int) -> Set[int]:
+def get_trainer_schedule_days(trainer_id: int) -> set[int]:
     with get_db() as conn:
         schedules = conn.execute(
             "SELECT DISTINCT day_of_week FROM schedules WHERE trainer_id=?", (trainer_id,)
